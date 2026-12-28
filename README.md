@@ -11,12 +11,11 @@ Website for Hightower Studios, a Texas-based, female-owned studio that gets busi
 
 Run it: `npm run dev`, then open http://localhost:5400. Test it: `npm install && npm test`.
 
-## Go live
+## Live
 
-1. Import this repo in Vercel. `vercel.json` has the settings.
-2. Connect a **private** Blob store. Until then the form copies the message for the visitor instead of sending it.
-3. Optional: set `LEAD_WEBHOOK_URL` to text or email Berta about each lead.
-4. Send a test lead and check that it arrives.
+- Site: https://hightowerstudios.vercel.app. Every push to `main` goes live.
+- Leads: Vercel, Storage, `hightower-leads` (private), folder `leads/`, one file per lead, sorted by date.
+- Alerts: not set up. Set `LEAD_WEBHOOK_URL` in Vercel to text or email Berta about each lead.
 
 ## Editing
 

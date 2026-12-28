@@ -75,5 +75,6 @@ dialog{border:0;padding:0;width:100%;max-width:none;height:100%;max-height:none;
 .res .sign{max-width:none;margin:28px 0 14px}.res .board span{display:flex;justify-content:space-between;gap:16px;font-size:clamp(25px,4.6vw,46px);letter-spacing:.02em;padding:14px 0 8px}.res h2{font-size:clamp(32px,4.4vw,54px);outline:0;margin-top:36px}.fix{display:grid;gap:18px;margin:32px 0}.fix b{display:block;font-size:21px}
 
 @media(max-width:900px){.two-up,.main,.job,.her .grid,.ask .grid,.stage,.pair{grid-template-columns:minmax(0,1fr)}.hero .say{padding-block:14px 34px}.nav{padding-block:14px}.nav a:not(.k){display:none}.tower .pole{min-height:64px}.pains .list{padding-top:44px;padding-bottom:20px}.mast .sign{position:relative;top:0;margin-block:36px 60px}.pains .two-up{position:relative}.job img{order:-1}.pane{min-height:0}.stage .pane:last-child{min-height:250px}}
+@media(min-width:901px) and (max-width:1240px){.sign li{padding-inline:12px;font-size:17px}.board{padding-inline:14px}}
 @media(max-width:480px){.nav{gap:12px}.nav b{font-size:18px;gap:8px}.nav a{font-size:16px}.go .btn{width:100%}.weeks li{grid-template-columns:minmax(0,1fr)}.sign li{padding-inline:12px;font-size:clamp(17px,5vw,20px)}.board{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

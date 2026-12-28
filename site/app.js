@@ -103,7 +103,7 @@ $('form').addEventListener('submit', async e => {
   $('send').disabled = true; st.textContent = 'Sending…'; let ok = false;
   try { ok = (await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })).ok; } catch {}
   $('send').disabled = false;
-  if (ok) { st.textContent = 'Sent. Berta has your message.'; $('msg').value = ''; return; }
+  if (ok) { st.textContent = 'Sent. Thank you, we have your message.'; $('msg').value = ''; return; }
   const text = `Hi Berta! I’m ${body.name}${body.biz ? ' from ' + body.biz : ''}.\n\n${body.msg || 'I’d like to get caught up on AI.'}${body.notes ? '\n\n' + body.notes : ''}\n\nReach me at ${body.reach}`;
   let copied = true; try { await navigator.clipboard.writeText(text); } catch { copied = false; }
   st.textContent = copied ? 'That didn’t send. We copied your message so you can paste it into a text or email.' : 'That didn’t send. Your message is still here, so please try again.';
