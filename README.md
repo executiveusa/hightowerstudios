@@ -1,12 +1,16 @@
 # Hightower Studios
 
-Website for Hightower Studios, a Texas-based, female-owned studio that gets businesses caught up on AI.
+Website for Hightower Studios, a Texas-based, female-owned studio. It sells Smoke OS, a register for Texas hemp shops.
 
 | Path | What it is |
 | --- | --- |
 | `site/` | The website. Plain HTML, CSS and JavaScript, no build step |
+| `site/rules.js` | The Texas checks the register demo runs |
+| `site/shops.json` | Shop names, cities and registration dates from the DSHS list. Refresh it when DSHS updates |
+| `licenses/` | Font licenses |
+| `cook/` | Design rounds and scores |
 | `api/lead.js` | Saves each contact form lead to private Vercel Blob storage |
-| `tests/` | Tests for the lead form |
+| `tests/` | Tests for the lead form and the Texas checks |
 | `Emerald Tablets™/` | Rules every agent follows here |
 
 Run it: `npm run dev`, then open http://localhost:5400. Test it: `npm install && npm test`.
@@ -19,4 +23,4 @@ Run it: `npm run dev`, then open http://localhost:5400. Test it: `npm install &&
 
 ## Editing
 
-Pain points, sample business and scorecard questions are lists at the top of each part of `site/app.js`. Don't add client names, results or reviews that aren't real and approved.
+Sample customers, products and scorecard questions are lists at the top of each part of `site/app.js`. The numbers above the shop lookup are typed in `site/index.html`, so update them with the list. Don't add client names, results or reviews that aren't real and approved.
