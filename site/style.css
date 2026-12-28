@@ -66,3 +66,6 @@ dialog{border:0;padding:0;width:100%;max-width:none;height:100%;max-height:none;
 @media(max-width:900px){.two-up,.offer,.job,.grid,.three,.reg{grid-template-columns:minmax(0,1fr)}.hero .say{padding-block:14px 34px}.nav{padding-block:14px}.nav a:not(.k){display:none}.pole{min-height:48px}.shelf{border-right:0;border-bottom:3px solid var(--ink)}.job img{order:-1}}
 @media(max-width:480px){body{font-size:18px}.nav{gap:12px}.nav b{font-size:16px;gap:8px}.go .btn{width:100%}.ids{grid-template-columns:minmax(0,1fr)}.sign li{padding-inline:12px;font-size:clamp(16px,4.7vw,19px)}.board{font-size:clamp(20px,6.4vw,26px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.hurts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,4vw,64px);margin-top:clamp(32px,4vw,56px)}.hurts>div{border-top:4px solid var(--red);padding-top:22px}.hurts p{margin-top:12px;color:var(--soft)}.hurts a{color:var(--ink)}
+.shot{margin:0 0 clamp(64px,8vw,120px)}.shot img{width:100%;height:auto;border-radius:16px;border:3px solid var(--ink)}.shot figcaption{margin-top:12px;color:var(--soft)}.kind{margin-top:clamp(36px,4.6vw,68px);font-size:clamp(28px,3vw,42px)}.kind+.offer{margin-top:18px}
+@media(max-width:900px){.hurts{grid-template-columns:minmax(0,1fr)}}

@@ -2,9 +2,10 @@
 
 Texas-based, female-owned and operated. Serves Greater Houston and shops across Texas.
 
-Main offer: Smoke OS, a register for Texas hemp and CBD shops. It checks the buyer's ID and age, lab report, lot, total THC, delta-8 and recalls on every sale, and stops sales that fail. Built on OpenTHC. Not affiliated with OpenTHC, Inc. Not legal advice.
+Main offer: Smoke OS, a register for Texas hemp and CBD shops. It isn't tied to a card company, takes cash, Zelle and any card reader the shop chooses, and checks the buyer's ID and age, lab report, lot, total THC, delta-8 and recalls on every sale, and stops sales that fail. Built on OpenTHC. Not affiliated with OpenTHC, Inc. Not legal advice.
 
-- Price: $2,500 to set up and $750 a month, cancel with 30 days' notice. Card fees, text message fees and hardware are separate.
+- Price: $2,500 to set up and $750 a month, cancel with 30 days' notice. Card fees and hardware are separate. Includes Get Found.
+- Get Found: Google listing, website and reviews for the shop. $2,500 once and $500 a month.
 - Free tools on the site: a working register demo with sample products, and a registration date lookup from the Texas DSHS list dated Sept. 21, 2026.
 
 Also for other Texas businesses: AI setup and training, smart websites, custom apps.
