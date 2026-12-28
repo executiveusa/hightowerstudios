@@ -7,3 +7,5 @@ Fixed: cramped Products heading; a 14-day launch promise the software can't back
 Open: independent design review; photos of a real shop; a real register screen once OpenTHC runs end to end.
 
 **Round 2, Dec 28, 2026.** Self-scored. Headline moved from the law to lost card payments, after reading what owners say. Added the three problems, a picture of the running register and the Get Found offer. Layout passes at all four sizes.
+
+**Round 3, Dec 28, 2026.** Self-scored. The register now has refunds, discounts, staff codes, settings, product import, barcodes and a one-server install, so the offer lists them. New register picture. Not claimed on the site because they're untested: real scanners, printers and card readers, and real Square or Clover exports.
