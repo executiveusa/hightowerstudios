@@ -1,6 +1,6 @@
 # Hightower Studios
 
-Website for Hightower Studios, a Texas-based, female-owned studio. It sells Smoke OS, a register for Texas hemp shops.
+Website for Hightower Studios, a Texas-based, female-owned studio. It sells a register for Texas smoke, vape and CBD shops that makes the records banks ask for.
 
 | Path | What it is |
 | --- | --- |

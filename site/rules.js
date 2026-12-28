@@ -12,11 +12,12 @@ export function checkBuyer(id, today) {
   return turns21 <= today ? { ok: true, why: '21 or older, ID is current' } : { ok: false, why: 'Under 21' };
 }
 
-export function checkItem(p, holdFederal = true) {
+export function checkItem(p, holdFederal = true, today = '') {
   const stop = [], warn = [];
   if (p.recalled) stop.push('This lot was recalled');
   if (!p.lot) stop.push('No lot number');
   if (!p.coa) stop.push('No lab report on file');
+  else if (p.exp && p.exp < today) stop.push('The lab report has expired'); // 25 TAC 300.301
   if (p.d8) stop.push('Delta-8 is a controlled substance in Texas');
   const t = totalThc(p);
   if (t > LIMIT) stop.push(`Total THC is ${t.toFixed(1)}%. The Texas limit is ${LIMIT}%`);

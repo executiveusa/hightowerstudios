@@ -19,6 +19,10 @@ test('lab report, lot, recall and delta-8 stop a sale', () => {
   assert.equal(checkItem(ok).ok, true);
   for (const bad of [{ coa: 0 }, { lot: '' }, { recalled: 1 }, { d8: 1 }]) assert.equal(checkItem({ ...ok, ...bad }).ok, false);
 });
+test('an expired lab report stops a sale', () => {
+  assert.equal(checkItem({ ...ok, exp: '2026-12-27' }, true, T).ok, false);
+  assert.equal(checkItem({ ...ok, exp: T }, true, T).ok, true, 'last day');
+});
 test('federal limit stops or warns, as the owner sets', () => {
   assert.equal(checkItem({ ...ok, mg: 100 }).ok, false);
   const r = checkItem({ ...ok, mg: 100 }, false);

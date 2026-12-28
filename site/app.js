@@ -11,6 +11,7 @@ const STOCK = [
   { n: 'Delta-8 vape', price: 28, lot: 'V-7730', coa: 1, d9: .1, d8: 1, mg: 900, note: 'Made with delta-8' },
   { n: 'Delta-9 gummies, 10 pack', price: 24, lot: 'G-2206', coa: 1, d9: .2, mg: 100, note: '0.2% THC, 100 mg in the pack' },
   { n: 'CBD tincture', price: 45, lot: 'T-3307', coa: 0, d9: 0, mg: 0, note: 'New delivery' },
+  { n: 'CBD gummies, 30 count', price: 26, lot: 'G-1077', coa: 1, d9: 0, mg: 0, exp: yr(0, '-01-01'), note: 'Lab report from last year' },
   { n: 'CBD sleep capsules', price: 38, lot: 'C-5521', coa: 1, d9: 0, mg: 0, recalled: 1, note: 'Lab report on file' }];
 let who = -1, cart = [];
 $('ids').innerHTML = IDS.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="false"><b>${x[0]}</b><br>${x[1]}</button>`).join('');
@@ -32,12 +33,12 @@ $('items').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const p = STOCK[+b.dataset.i], id = buyer();
   if (!id.ok) { verdict('no', who < 0 ? 'Check an ID first' : 'Stop the sale', [who < 0 ? 'Texas asks for it before every sale.' : id.why + '.']); return; }
-  const r = checkItem(p, $('fed').checked);
+  const r = checkItem(p, $('fed').checked, TODAY);
   if (!r.ok) verdict('no', 'Can’t sell this', r.stop.map(s => s + '.'));
   else { cart.push(+b.dataset.i); verdict('go-ok', 'Added', [`${p.n}, lot ${p.lot}.`, ...(r.warn.length ? ['Texas limit met. ' + r.warn[0] + '.'] : ['All checks passed.'])]); }
   till(); if (innerWidth < 901) $('verdict').scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
 });
-$('fed').addEventListener('change', () => { if ($('fed').checked) { cart = cart.filter(i => checkItem(STOCK[i], true).ok); till(); } });
+$('fed').addEventListener('change', () => { if ($('fed').checked) { cart = cart.filter(i => checkItem(STOCK[i], true, TODAY).ok); till(); } });
 $('pay').addEventListener('click', () => {
   const lots = cart.map(i => STOCK[i].lot).join(', '); cart = []; till();
   verdict('go-ok', 'Sold and logged', [`ID checked. Lots ${lots}.`, `Record kept until ${new Date(yr(3, TODAY.slice(4)) + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.`]);
@@ -66,53 +67,13 @@ $('hits').addEventListener('click', e => {
   $('due').querySelector('h3').focus({ preventScroll: true });
 });
 
-/* scorecard */
-const Q = [
-  ['role', 'What’s your role?', ['Founder or owner', 'Partner or CEO', 'I work for the founder']],
-  ['work', 'What does the company do?', ['Professional services', 'Finance or insurance', 'Energy or manufacturing', 'Building or home services', 'Wholesale or logistics', 'Real estate', 'Health care', 'Something else']],
-  ['size', 'How many people work there?', ['Just me', '2 to 9', '10 to 49', '50 to 249', '250 or more']],
-  ['rev', 'What does it bring in each year?', ['Under $1 million', '$1 to $5 million', '$5 to $25 million', 'Over $25 million']],
-  ['late', 'A customer asks a question at 9 pm. What happens?', ['It waits until morning', 'Someone might see it and reply', 'They get an automatic “we got it”', 'They get the answer']],
-  ['speed', 'How fast does a new lead hear from a person?', ['The next day or later', 'The same day', 'Within an hour', 'Within minutes']],
-  ['site', 'What does your website do for you?', ['It’s out of date, or we don’t have one', 'It says what we do', 'It takes requests', 'It answers questions and takes bookings']],
-  ['know', 'Where does your team find answers?', ['They ask me', 'In email and old files', 'In a shared drive', 'In one place they can search']],
-  ['use', 'How does your team use AI?', ['We don’t', 'A few people, on their own', 'We pay for tools and use them sometimes', 'It’s part of the daily work']],
-  ['proof', 'Can you show what AI has saved or earned?', ['No', 'It feels useful', 'For one or two jobs', 'Yes, we measure it']],
-  ['when', 'When do you want this fixed?', ['This month', 'In the next three months', 'I’m just looking']],
-  ['cost', 'What would you put toward fixing it?', ['Under $2,500', '$2,500 to $10,000', '$10,000 to $25,000', 'Over $25,000']]];
-const FIX = { late: ['Answer the 9 pm question', 'Put the three things people ask most on the first screen of your site.'], speed: ['Shorten the first reply', 'Send every inquiry to one phone. Time the first reply for a week.'], site: ['Give your site a job', 'Let people ask, book or request a price without calling.'], know: ['Write down what only you know', 'Start with the ten answers your team asks you for most.'], use: ['Pick one job for AI', 'Choose something your team does every day, like first drafts of quotes.'], proof: ['Time the job before and after', 'Without a “before” number, you can’t tell if the AI bill is worth it.'] };
-const A = {}, quiz = $('quiz'), box = $('score'); let at = 0, card = '';
-const pct = ks => Math.round(ks.reduce((s, k) => s + A[k], 0) / (ks.length * 3) * 100), told = k => Q.find(q => q[0] === k)[2][A[k]];
-function step() {
-  const [k, t, o] = Q[at];
-  quiz.innerHTML = `<h2 tabindex="-1">${t}</h2><div class="opts">${o.map((x, i) => `<button type="button" data-o="${i}" aria-pressed="${A[k] === i}">${x}</button>`).join('')}</div><div class="bar" style="margin-top:18px">${at ? '<button class="link" type="button" data-back>Back</button>' : '<span></span>'}<span>Question ${at + 1} of ${Q.length}</span></div>`;
-  box.scrollTop = 0; quiz.querySelector('h2').focus({ preventScroll: true });
-}
-quiz.addEventListener('click', e => {
-  const b = e.target.closest('button,a'); if (!b) return;
-  if ('back' in b.dataset) { at--; step(); } else if ('again' in b.dataset) { reset(); step(); } else if ('send' in b.dataset) { box.close(); $('contact').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); } else if (b.dataset.o) { A[Q[at][0]] = +b.dataset.o; ++at < Q.length ? step() : result(); }
-});
-function reset() { for (const k in A) delete A[k]; at = 0; card = ''; extra(); }
-function result() {
-  const cu = ['late', 'speed', 'site'], te = ['know', 'use', 'proof'], c = pct(cu), t = pct(te), all = pct([...cu, ...te]);
-  const pick = c >= 78 && t >= 78 ? 'monthly upkeep' : c < t ? 'a smart website' : 'AI setup and training', boss = A.role < 2, small = A.rev === 0 || A.cost === 0;
-  const low = Object.keys(FIX).filter(k => A[k] < 3).sort((x, y) => A[x] - A[y]).slice(0, 3);
-  const next = !boss ? 'Berta works directly with founders. Send your score and she’ll set up a call with yours.' : small ? 'You can do these yourself this month. If you’d still like a hand, Berta will tell you what makes sense at your size.' : A.when === 2 ? 'There’s no rush. Send your score now and Berta will have it when you’re ready.' : 'Send your score to Berta. She’ll walk you through it and give you a fixed price.';
-  card = `Scorecard: ${all} out of 100 (customers ${c}, team ${t}). Suggested start: ${pick}.\n` + [['Role', 'role'], ['Company', 'work'], ['People', 'size'], ['Revenue', 'rev'], ['Timing', 'when'], ['Budget', 'cost']].map(r => `${r[0]}: ${told(r[1])}`).join('\n');
-  quiz.innerHTML = `<div class="res"><div class="sign"><div class="board"><span>Customers <em style="font-style:normal">${c}</em></span><span>Team <em style="font-style:normal">${t}</em></span><span>AI ready <em style="font-style:normal">${all}</em></span></div></div><p>Out of 100. Customers covers replies, leads and your website. Team covers shared answers, AI use and proof.</p><h2 tabindex="-1">${boss && !small ? 'Start with ' + pick : 'Fix these first'}</h2><p class="lede" style="color:var(--ink)">${next}</p><div class="fix">${low.map(k => `<div><b>${FIX[k][0]}</b>${FIX[k][1]}</div>`).join('') || 'You answered at the top of every scale. The next step is keeping the numbers honest as you grow.'}</div><div class="go"><button class="btn" type="button" data-send>Send my score to Berta</button><button class="btn two" type="button" data-again>Start again</button></div></div>`;
-  box.scrollTop = 0; quiz.querySelector('h2').focus({ preventScroll: true }); extra();
-}
-document.querySelectorAll('[data-score]').forEach(b => b.addEventListener('click', () => { box.showModal(); if (!card) step(); }));
-$('close').onclick = () => box.close();
-
 /* contact */
-function notes() { return [found, card].filter(Boolean).join('\n\n'); }
-function extra() { const n = notes(); $('extra').hidden = !n; $('extra').textContent = n && 'Going with your message:\n\n' + n; }
+function extra() { $('extra').hidden = !found; $('extra').textContent = found && 'Going with your message:\n\n' + found; }
 $('form').addEventListener('submit', async e => {
   e.preventDefault(); const v = k => $(k).value.trim(), st = $('status');
   if (!v('name')) { st.textContent = 'Add your name so Berta knows who to ask for.'; return $('name').focus(); }
   if (!/@|\d{3}/.test(v('reach'))) { st.textContent = 'Add a phone number or email so Berta can reply.'; return $('reach').focus(); }
-  const body = { name: v('name'), biz: v('biz'), reach: v('reach'), msg: v('msg'), notes: notes(), site2: $('site2').value };
+  const body = { name: v('name'), biz: v('biz'), reach: v('reach'), msg: v('msg'), notes: found, site2: $('site2').value };
   $('send').disabled = true; st.textContent = 'Sending…'; let ok = false;
   try { ok = (await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })).ok; } catch {}
   $('send').disabled = false;
