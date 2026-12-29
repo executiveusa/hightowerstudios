@@ -11,3 +11,5 @@ Open: independent design review; photos of a real shop; a real register screen o
 **Round 3, Dec 28, 2026.** Self-scored. The register now has refunds, discounts, staff codes, settings, product import, barcodes and a one-server install, so the offer lists them. New register picture. Not claimed on the site because they're untested: real scanners, printers and card readers, and real Square or Clover exports.
 
 **Round 4, Dec 28, 2026.** Self-scored. Narrowed to one buyer and one problem: bank paperwork. Added a real sample packet and a fit list. Cut the AI services section and its quiz. Dropped the name Smoke OS because another company sells a register called SmokeOS. Open: independent design review, and real owners' answers.
+
+**Round 5, Dec 28, 2026.** Self-scored. New buyer: Houston's family-owned trades. New idea: a van that switches from looking like everyone else to looking like nobody else, plus a name check on real state license data. Big Shade is made up and labeled. Hemp register moved to `/register`. Layout passes at all four sizes. Open: independent design review, a real client's truck, and real owners' answers.

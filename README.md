@@ -1,10 +1,11 @@
 # Hightower Studios
 
-Website for Hightower Studios, a Texas-based, female-owned studio. It sells a register for Texas smoke, vape and CBD shops that makes the records banks ask for.
+Website for Hightower Studios, a Texas-based, female-owned studio. It designs names, trucks and websites for Houston's family-owned trade companies. `/register` shows the register it built for Texas shops.
 
 | Path | What it is |
 | --- | --- |
 | `site/` | The website. Plain HTML, CSS and JavaScript, no build step |
+| `site/names.json` | Word counts from Houston-area AC licenses, for the name check. No company is named |
 | `site/rules.js` | The Texas checks the register demo runs |
 | `site/shops.json` | Shop names, cities and registration dates from the DSHS list. Refresh it when DSHS updates |
 | `licenses/` | Font licenses |
@@ -23,4 +24,4 @@ Run it: `npm run dev`, then open http://localhost:5400. Test it: `npm install &&
 
 ## Editing
 
-Sample customers, products and scorecard questions are lists at the top of each part of `site/app.js`. The numbers above the shop lookup are typed in `site/index.html`, so update them with the list. Don't add client names, results or reviews that aren't real and approved.
+The register's sample customers and products are lists at the top of `site/register.js`. The numbers on the home page are typed in `site/index.html`, and a test checks the license ones against `site/names.json`. Don't add client names, results or reviews that aren't real and approved.

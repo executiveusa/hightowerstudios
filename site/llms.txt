@@ -1,10 +1,11 @@
 # Hightower Studios
 
-Texas-based, female-owned and operated. Serves Greater Houston and shops across Texas.
+Texas-based, female-owned and operated. Serves Greater Houston. Creative director: Berta.
 
-Main offer: a register for Texas smoke, vape and CBD shops that makes a bank packet: registration, hemp products with THC results, lab report files, sales by month and stopped sales, in one download. Banks and card companies make their own decisions; the packet is not a promise of approval. It isn't tied to a card company, takes cash, Zelle and any card reader the shop chooses, and checks the buyer's ID and age, lab report, lot, total THC, delta-8 and recalls on every sale, and stops sales that fail. Has barcode scanning, discounts, refunds, a code for each cashier, product list import and nightly backups. Built on OpenTHC. Not affiliated with OpenTHC, Inc. Not legal advice.
+Main offer: names, truck designs, websites and quote follow-up for family-owned AC, plumbing, electrical and roofing companies.
 
-- Price: $2,500 to set up and $750 a month, cancel with 30 days' notice. Card fees and hardware are separate. Includes Get Found.
-- Get Found: Google listing, website and reviews for the shop. $2,500 once and $500 a month.
-- Free tools on the site: a working register demo with sample products, and a registration date lookup from the Texas DSHS list dated Sept. 21, 2026.
-- Sample bank packet with sample data: /sample-packet.pdf
+- Street test: $497 once. Compares the company with five rivals, designs one new truck, and writes a follow-up for every unanswered quote from the last 90 days. First three companies.
+- Full brand: one price agreed in writing first. Printing and wrapping are priced separately by the shop that does them.
+- Free name check on the home page: counts how many licensed AC companies in nine Houston-area counties use the same words. Source: Texas Department of Licensing and Regulation, active A/C Contractor licenses, updated Dec. 23, 2026. Not a trademark search.
+- Big Shade is a made-up company that shows the work. It is not a client.
+- Also built: The Smoke, Fish On, and a register for Texas hemp and CBD shops at /register ($2,500 to set up and $750 a month). The register is built on OpenTHC. Not affiliated with OpenTHC, Inc. Not legal advice.
